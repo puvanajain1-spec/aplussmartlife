@@ -64,15 +64,15 @@
   <header class="sticky top-0 z-50 glass border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <a href="#home" class="flex items-center gap-3 group shrink-0">
-        <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform overflow-hidden">
-          <img src="logo.png" alt="A Plus Smart Life™" class="w-full h-full object-contain scale-150"
+        <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform overflow-hidden">
+          <img src="logo.png" alt="A Plus Smart Life™" class="w-full h-full object-contain scale-100"
             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <div class="hidden w-full h-full rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-display font-bold text-slate-950 text-base">
             A+
           </div>
         </div>
         <span class="font-display text-lg sm:text-xl font-bold text-white tracking-tight">
-          A Plus <span class="text-cyan-400">Smart Life™</span>
+          A Plus Smart Life™
         </span>
       </a>
 
@@ -158,6 +158,7 @@
 
         <!-- Animated Project Stats (Right Side) -->
         <div class="flex flex-col gap-5 w-full lg:w-80 shrink-0">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 px-1">Completed Projects</h3>
           <div class="glass rounded-2xl p-6 border border-cyan-400/20 hover-lift">
             <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Wired Automation Projects</span>
             <div class="font-display text-4xl sm:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
@@ -181,7 +182,6 @@
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-4xl mx-auto mb-12">
         <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">About Our Systems</span>
-	
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 sm:whitespace-nowrap">Your Home. Your Choice. Smarter Living.</h2>
         <p class="text-slate-400 mt-3 max-w-2xl mx-auto">From newly built homes to existing spaces, we make smart living easy. Choose from wired and wireless automation solutions customized for your comfort, convenience, and lifestyle</p>
       </div>
@@ -189,10 +189,10 @@
       <!-- Tab Switcher -->
       <div class="flex flex-wrap justify-center gap-3 mb-10">
         <button id="tabWiredBtn" onclick="switchTab('wired')" class="px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 shadow-lg shadow-cyan-500/20 transition-all">
-          1. Wired Home Automation
+           Wired Home Automation
         </button>
         <button id="tabWirelessBtn" onclick="switchTab('wireless')" class="px-6 py-3 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white transition-all">
-          2. Wireless Home Automation
+           Wireless Home Automation
         </button>
       </div>
 
@@ -258,8 +258,8 @@
               <span class="text-xs font-semibold text-white leading-tight">A Plus Smart Life™</span>
             </div>
             <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 flex flex-col items-center justify-center text-center gap-2.5 hover:border-indigo-400/40 transition-colors">
-              <div class="w-full h-16 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden">
-                <img loading="lazy" src="logo1.png" alt="A Plus Technologies" class="w-full h-full object-contain scale-125"
+              <div class="w-full h-16 rounded-xl bg-white p-1.5 flex items-center justify-center overflow-hidden">
+                <img loading="lazy" src="logo1.png" alt="A Plus Technologies" class="w-full h-full object-contain scale-100"
                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
                 <div class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-400 to-purple-600 flex items-center justify-center font-display font-bold text-slate-950 text-sm">A+</div>
               </div>
@@ -327,7 +327,7 @@
             <p class="text-sm text-slate-400">Enterprise-grade Wi-Fi, structured cabling, and dead-zone-free high-speed coverage across every floor.</p>
           </div>
           <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 mt-5 group-hover:gap-2.5 transition-all">
-            View  Networking <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            View Networking <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </span>
         </div>
 
@@ -473,7 +473,7 @@
             </div>
             <div>
               <label for="phone" class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2">Phone Number *</label>
-              <input type="tel" id="phone" name="Phone" required placeholder="e.g. 9876543210"
+              <input type="tel" id="phone" name="Phone" required placeholder="e.g. 9108256293"
                 class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors" />
             </div>
           </div>
@@ -531,7 +531,6 @@
               <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0p3K1eVKZiUMf3Kwpj5w05O341MAgqJAuxwHPcJrDdQ&s" alt="Email" class="w-full h-full object-contain rounded" />
             </div>
             <div class="min-w-0">
-
               <span class="block font-display text-xs font-bold text-white leading-tight truncate">Email</span>
             </div>
           </a>
@@ -541,7 +540,6 @@
               <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrRgKiDb5gOLoUtW2oAoJZo2BXNxs6O861ZSSiv8cxHw&s=10" alt="Location" class="w-full h-full object-contain rounded" />
             </div>
             <div class="min-w-0">
-
               <span class="block font-display text-xs font-bold text-white leading-tight truncate">Location</span>
             </div>
           </a>
@@ -553,7 +551,6 @@
               <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSso9qGIhD-dNbrK8u36-N0BUpAJ7d64_uNTl1QNi4dXQ&s=10" alt="WhatsApp" class="w-full h-full object-contain rounded" />
             </div>
             <div class="min-w-0">
-
               <span class="block font-display text-xs font-bold text-white leading-tight truncate">WhatsApp</span>
             </div>
           </a>
@@ -563,7 +560,6 @@
               <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" class="w-full h-full object-contain rounded" />
             </div>
             <div class="min-w-0">
-     
               <span class="block font-display text-xs font-bold text-white leading-tight truncate">Instagram</span>
             </div>
           </a>
@@ -573,7 +569,6 @@
               <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" class="w-full h-full object-contain rounded" />
             </div>
             <div class="min-w-0">
-  
               <span class="block font-display text-xs font-bold text-white leading-tight truncate">YouTube</span>
             </div>
           </a>
@@ -583,7 +578,6 @@
               <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" class="w-full h-full object-contain rounded" />
             </div>
             <div class="min-w-0">
-
               <span class="block font-display text-xs font-bold text-white leading-tight truncate">Facebook</span>
             </div>
           </a>
@@ -723,7 +717,7 @@
         <!-- Person 2 -->
         <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-cyan-400/40 transition-colors">
           <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
-            <img loading="lazy" src="person2.jpeg" alt="Ravindra N V" class="w-full h-full object-cover object-top"
+            <img loading="lazy" src="person2.jpeg" alt="Pavan Jain" class="w-full h-full object-cover object-top"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden w-full h-full flex items-center justify-center text-slate-400">
               <i data-lucide="user" class="w-12 h-12"></i>
@@ -731,7 +725,7 @@
           </div>
           <div class="flex-1 text-center sm:text-left">
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Pavan Jain</h3>
-            <p class="text-cyan-400 text-sm font-semibold mt-1">Founder & Director</p>
+            <p class="text-cyan-400 text-sm font-semibold mt-1">Founder &amp; Director</p>
             <p class="text-slate-400 text-xs sm:text-sm mt-0.5">A Plus Automation</p>
             <blockquote class="mt-4 pl-4 border-l-2 border-cyan-400/60 text-slate-200 text-sm sm:text-base italic leading-relaxed text-left">
               "A smart home unites your lighting, curtains, climate, and security into one seamless system. Control every detail effortlessly via touch panel, mobile app, or voice—from anywhere in the world. Built around your routine, it elevates comfort, strengthens security, and saves energy automatically. Intelligent, effortless living, engineered for modern spaces."
@@ -739,10 +733,10 @@
           </div>
         </div>
 
-        <!-- Person 3:  -->
+        <!-- Person 3 -->
         <div class="rounded-2xl bg-slate-900/75 border border-cyan-400/30 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-cyan-400/60 transition-colors">
           <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
-            <img loading="lazy" src="person3.jpg" alt="Pavan Jain" class="w-full h-full object-cover object-top"
+            <img loading="lazy" src="person3.jpg" alt="Ravindra N V" class="w-full h-full object-cover object-top"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden w-full h-full flex items-center justify-center text-slate-400">
               <i data-lucide="user" class="w-12 h-12"></i>
@@ -761,7 +755,7 @@
         <!-- Person 4 -->
         <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-cyan-400/40 transition-colors">
           <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
-            <img loading="lazy" src="person4.jpg" alt="Person 4" class="w-full h-full object-cover object-top"
+            <img loading="lazy" src="person4.jpg" alt="Syed Rafi" class="w-full h-full object-cover object-top"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
             <div class="hidden w-full h-full flex items-center justify-center text-slate-400">
               <i data-lucide="user" class="w-12 h-12"></i>
@@ -769,10 +763,10 @@
           </div>
           <div class="flex-1 text-center sm:text-left">
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Syed Rafi</h3>
-            <p class="text-cyan-400 text-sm font-semibold mt-1">Head of Technical Operations </p>
+            <p class="text-cyan-400 text-sm font-semibold mt-1">Head of Technical Operations</p>
             <p class="text-slate-400 text-xs sm:text-sm mt-0.5">A Plus Automation</p>
             <blockquote class="mt-4 pl-4 border-l-2 border-cyan-400/60 text-slate-200 text-sm sm:text-base italic leading-relaxed text-left">
-              "15 years in Home Automation & AV taught me one thing: anyone can sell smart gear, not everyone can make it effortless. Pick the right brand. Master the tech. Nail the execution. Because at the end of the day, the only flex that matters is a client who lives comfortably—backed by service that actually lasts."
+              "15 years in Home Automation &amp; AV taught me one thing: anyone can sell smart gear, not everyone can make it effortless. Pick the right brand. Master the tech. Nail the execution. Because at the end of the day, the only flex that matters is a client who lives comfortably—backed by service that actually lasts."
             </blockquote>
           </div>
         </div>
