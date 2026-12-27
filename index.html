@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Plus Smart Life™ </title>
+  <title>A Plus Smart Life™ | Wired &amp; Wireless Home Automation</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -120,8 +120,8 @@
 <body class="antialiased overflow-x-hidden">
 
   <!-- Navigation Bar -->
-  <header class="sticky top-0 z-50 glass border-b border-amber-500/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+  <header class="sticky top-4 z-50 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto glass rounded-full px-5 sm:px-7 h-20 flex items-center justify-between gap-4 shadow-lg shadow-slate-900/5">
       <a href="#home" class="flex items-center gap-3 group shrink-0">
         <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform overflow-hidden">
           <img src="logo.png" alt="A Plus Smart Life™" class="w-full h-full object-contain scale-100"
@@ -159,7 +159,7 @@
     </div>
 
     <!-- Mobile Dropdown -->
-    <div id="mobileMenu" class="hidden lg:hidden glass border-t border-amber-500/15 px-4 py-4 space-y-2">
+    <div id="mobileMenu" class="hidden lg:hidden max-w-7xl mx-auto mt-3 glass rounded-3xl px-4 py-4 space-y-2 shadow-xl">
       <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-stone-200 hover:bg-amber-500/10 font-medium">Home</a>
       <a href="https://aplussmartlifeliveexperience.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-stone-200 hover:bg-amber-500/10 font-medium">Virtual Showroom</a>
       <button onclick="toggleMobileMenu(); openBrochure();" class="w-full text-left px-4 py-2.5 rounded-xl text-stone-200 hover:bg-amber-500/10 font-medium">Brochure</button>
@@ -484,23 +484,23 @@
   </section>
 
   <!-- Voice Assistants Compatibility -->
-  <section class="py-16 px-4 sm:px-6 lg:px-8 border-y border-amber-500/15 bg-stone-950/65">
-    <div class="max-w-7xl mx-auto text-center">
-      <h3 class="font-display text-2xl font-bold text-white mb-8">Works Seamlessly With Your Favorite Voice Assistants</h3>
-      <div class="flex flex-wrap justify-center gap-6">
-        <div class="flex items-center gap-3.5 bg-white text-stone-900 px-6 py-3 rounded-full font-semibold shadow-xl hover:-translate-y-1 transition-transform">
+  <section class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto glass rounded-3xl px-6 py-12 sm:px-10 sm:py-14 text-center">
+      <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-8">Works Seamlessly With Your Favorite Voice Assistants</h3>
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+        <div class="flex items-center gap-3.5 bg-white text-stone-900 px-6 py-3 rounded-full font-semibold border border-[#d0d7de] shadow-md hover:-translate-y-1 transition-transform">
           <img src="data:image/png;base64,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" alt="Amazon Alexa" class="w-8 h-8 object-contain rounded-full" />
           <span>Amazon Alexa</span>
         </div>
 
-        <div class="flex items-center gap-3.5 bg-white text-stone-900 px-6 py-3 rounded-full font-semibold shadow-xl hover:-translate-y-1 transition-transform">
+        <div class="flex items-center gap-3.5 bg-white text-stone-900 px-6 py-3 rounded-full font-semibold border border-[#d0d7de] shadow-md hover:-translate-y-1 transition-transform">
           <div class="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center shrink-0">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZHivqmOnJ5kGdONJlgsPG4XqJr_ui0cpRxN975Vz8Aw&s=10" alt="Google Assistant" class="w-full h-full object-contain scale-90" />
           </div>
           <span>Google Assistant</span>
         </div>
 
-        <div class="flex items-center gap-3.5 bg-white text-stone-900 px-6 py-3 rounded-full font-semibold shadow-xl hover:-translate-y-1 transition-transform">
+        <div class="flex items-center gap-3.5 bg-white text-stone-900 px-6 py-3 rounded-full font-semibold border border-[#d0d7de] shadow-md hover:-translate-y-1 transition-transform">
           <div class="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center shrink-0">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQlTCo9G-nhphTJ9HZpmXpwY_zNGANnYF6gK-FNWK1Gw&s=10" alt="Apple Siri" class="w-full h-full object-contain scale-125" />
           </div>
