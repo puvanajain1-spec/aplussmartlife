@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Plus Smart Life™ | Wired &amp; Wireless Home Automation</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            goldAccent: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #06090f;
+      color: #f1f5f9;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px),
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.12), transparent 40%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hover-lift {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.2);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #brochureModal, #brochureModal * { visibility: visible; }
+      #brochureModal { position: absolute; inset: 0; background: #fff !important; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform overflow-hidden">
+          <img src="logo.png" alt="A Plus Smart Life™" class="w-full h-full object-contain scale-150"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <div class="hidden w-full h-full rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-display font-bold text-slate-950 text-base">
+            A+
+          </div>
+        </div>
+        <span class="font-display text-lg sm:text-xl font-bold text-white tracking-tight">
+          A Plus <span class="text-cyan-400">Smart Life™</span>
+        </span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-300">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="https://aplussmartlifeliveexperience.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Virtual Showroom</a>
+        <button onclick="openBrochure()" class="hover:text-white transition-colors">Brochure</button>
+        <button onclick="openProjectsModal()" class="hover:text-white transition-colors">Signature Projects</button>
+        <button onclick="openInsightsModal()" class="hover:text-white transition-colors">Expert Insights</button>
+        <button onclick="openAppModal()" class="px-4 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 font-semibold flex items-center gap-1.5 hover:from-cyan-300 hover:to-blue-500 shadow-lg shadow-cyan-500/20 transition-all">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          App
+        </button>
+        <button onclick="openGroupMenu()" class="px-4 py-2 rounded-full glass border border-white/15 text-white font-semibold flex items-center gap-2 hover:border-cyan-400/50 transition-all">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+          Our Businesses
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl glass text-slate-200 hover:text-white" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden glass border-t border-white/10 px-4 py-4 space-y-2">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">Home</a>
+      <a href="https://aplussmartlifeliveexperience.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">Virtual Showroom</a>
+      <button onclick="toggleMobileMenu(); openBrochure();" class="w-full text-left px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">Brochure</button>
+      <button onclick="toggleMobileMenu(); openProjectsModal();" class="w-full text-left px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">Signature Projects</button>
+      <button onclick="toggleMobileMenu(); openInsightsModal();" class="w-full text-left px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 font-medium">Expert Insights</button>
+      <button onclick="toggleMobileMenu(); openAppModal();" class="w-full text-left px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 font-semibold flex items-center gap-2">
+        <i data-lucide="smartphone" class="w-4 h-4"></i>
+        App
+      </button>
+      <button onclick="toggleMobileMenu(); openGroupMenu();" class="w-full text-left px-4 py-2.5 rounded-xl glass border border-white/15 text-white font-semibold flex items-center gap-2">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+        Our Businesses
+      </button>
+    </div>
+  </header>
+
+  <!-- Our Businesses Right-Side Drawer -->
+  <div id="groupMenuBackdrop" class="hidden fixed inset-0 z-[130] bg-black/60 backdrop-blur-sm" onclick="closeGroupMenu()"></div>
+  <aside id="groupMenuDrawer" class="hidden fixed top-4 right-4 z-[140] w-72 max-w-[calc(100vw-2rem)] glass rounded-2xl p-5 border border-white/15 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+      <h3 class="font-display text-base font-bold text-white">Our Businesses</h3>
+      <button onclick="closeGroupMenu()" class="p-1.5 rounded-full bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white transition-colors" aria-label="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <ul class="space-y-1.5 text-sm">
+      <li><a href="#home" onclick="closeGroupMenu()" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition-colors">A Plus Technologies <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i></a></li>
+      <li><a href="#home" onclick="closeGroupMenu()" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition-colors">A Plus Infotech <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i></a></li>
+      <li><a href="#home" onclick="closeGroupMenu()" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition-colors">A Plus Textile <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i></a></li>
+      <li><a href="#home" onclick="closeGroupMenu()" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition-colors">DRYCON Keypad <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i></a></li>
+      <li><a href="#home" onclick="closeGroupMenu()" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition-colors">PAVNITH Smart Solutions <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i></a></li>
+      <li><a href="#home" onclick="closeGroupMenu()" class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition-colors">Kanthi Agencies <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i></a></li>
+    </ul>
+  </aside>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+        <div class="max-w-3xl">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
+            Your Home. Your Comfort.<br />
+            Your Control.<br />
+            <span class="bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">Smarter Living Starts Here.</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg mt-6 max-w-2xl leading-relaxed">
+            Make everyday living easier with <strong class="text-white">A Plus Smart Life™</strong>. From lighting and curtains to security and entertainment, we design and deliver complete smart home solutions that work seamlessly together, so you never have to manage multiple vendors.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#about" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 font-semibold text-sm flex items-center gap-2 hover:from-cyan-300 hover:to-blue-500 shadow-lg shadow-cyan-500/25 transition-all">
+              Explore Systems <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Animated Project Stats (Right Side) -->
+        <div class="flex flex-col gap-5 w-full lg:w-80 shrink-0">
+          <div class="glass rounded-2xl p-6 border border-cyan-400/20 hover-lift">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Wired Automation Projects</span>
+            <div class="font-display text-4xl sm:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+              <span class="counter" data-target="40">0</span>+
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-6 border border-indigo-400/20 hover-lift">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Wireless Automation Projects</span>
+            <div class="font-display text-4xl sm:text-5xl font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+              <span class="counter" data-target="650">0</span>+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section: Wired vs Wireless -->
+  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-4xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">About Our Systems</span>
+	
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 sm:whitespace-nowrap">Your Home. Your Choice. Smarter Living.</h2>
+        <p class="text-slate-400 mt-3 max-w-2xl mx-auto">From newly built homes to existing spaces, we make smart living easy. Choose from wired and wireless automation solutions customized for your comfort, convenience, and lifestyle</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="flex flex-wrap justify-center gap-3 mb-10">
+        <button id="tabWiredBtn" onclick="switchTab('wired')" class="px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 shadow-lg shadow-cyan-500/20 transition-all">
+          1. Wired Home Automation
+        </button>
+        <button id="tabWirelessBtn" onclick="switchTab('wireless')" class="px-6 py-3 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white transition-all">
+          2. Wireless Home Automation
+        </button>
+      </div>
+
+      <!-- Wired Panel -->
+      <div id="panelWired" class="glass rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-semibold mb-4">New Builds &amp; Villas</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">Wired Home Automation</h3>
+          <p class="text-slate-300 mb-6">Dedicated hardwired communication delivers zero-interference reliability, instant scene response, and decades of maintenance-free smart living.</p>
+          <ul class="space-y-3 text-sm text-slate-200">
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 shrink-0"></i> Centralized panel architecture with rock-solid bus wiring</li>
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 shrink-0"></i> Zero Wi-Fi congestion &amp; instantaneous switching</li>
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 shrink-0"></i> Built for whole-home lighting, HVAC, curtains &amp; gates</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-6">
+          <h4 class="font-display text-lg font-semibold text-white mb-5">Brands We Do</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4 flex flex-col items-center justify-center text-center gap-3 hover:border-cyan-400/40 transition-colors">
+              <div class="w-full h-20 rounded-xl bg-white p-2.5 flex items-center justify-center overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbWgUPSKpXZ3KQWnrDPrlvNkwoUoPe3cckAYTFAFDB4Q&s=10" alt="Crestron Custom" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-sm font-semibold text-white">Crestron Custom</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4 flex flex-col items-center justify-center text-center gap-3 hover:border-cyan-400/40 transition-colors">
+              <div class="w-full h-20 rounded-xl bg-white p-2.5 flex items-center justify-center overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwDAZV7db49EmLosMCd_Mq01O6f9Pt6kJpsIDemb3_GQ&s=10" alt="KNX" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-sm font-semibold text-white">KNX</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4 flex flex-col items-center justify-center text-center gap-3 hover:border-cyan-400/40 transition-colors">
+              <div class="w-full h-20 rounded-xl bg-white p-2.5 flex items-center justify-center overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlqL9-6lFs-GjarUagJ7Vv6xAVvsJQioyIOp241UGkWw&s=10" alt="Crestron Home" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-sm font-semibold text-white">Crestron Home</span>
+            </div>
+          </div>
+          <p class="text-xs text-cyan-300 font-medium mt-4 text-center">And many more trusted wired automation brands...</p>
+        </div>
+      </div>
+
+      <!-- Wireless Panel -->
+      <div id="panelWireless" class="hidden glass rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 text-xs font-semibold mb-4">Retrofits &amp; Apartments</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">Wireless Home Automation</h3>
+          <p class="text-slate-300 mb-6">Upgrade your existing home without breaking walls or rewiring. Enjoy sleek smart touch switches, schedules, and voice control in days.</p>
+          <ul class="space-y-3 text-sm text-slate-200">
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-400 shrink-0"></i> Fast, clean retrofit installation with zero wall damage</li>
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-400 shrink-0"></i> Expand room by room whenever your needs grow</li>
+            <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-400 shrink-0"></i> App control, scenes, and voice assistant integration</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-6">
+          <h4 class="font-display text-lg font-semibold text-white mb-5">Brands &amp; Ecosystems We Do</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 flex flex-col items-center justify-center text-center gap-2.5 hover:border-indigo-400/40 transition-colors">
+              <div class="w-full h-16 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden">
+                <img loading="lazy" src="logo.png" alt="A Plus Smart Life™" class="w-full h-full object-contain scale-125"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-display font-bold text-slate-950 text-sm">A+</div>
+              </div>
+              <span class="text-xs font-semibold text-white leading-tight">A Plus Smart Life™</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 flex flex-col items-center justify-center text-center gap-2.5 hover:border-indigo-400/40 transition-colors">
+              <div class="w-full h-16 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden">
+                <img loading="lazy" src="logo1.png" alt="A Plus Technologies" class="w-full h-full object-contain scale-125"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-400 to-purple-600 flex items-center justify-center font-display font-bold text-slate-950 text-sm">A+</div>
+              </div>
+              <span class="text-xs font-semibold text-white leading-tight">A Plus Technologies</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 flex flex-col items-center justify-center text-center gap-2.5 hover:border-indigo-400/40 transition-colors">
+              <div class="w-full h-16 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden">
+                <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTtBnPBDDsn8Ul0TV1FYQMFiESE9HSs_J89jNJxlPU0A&s=10" alt="Zigbee" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-xs font-semibold text-white leading-tight">Zigbee</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 flex flex-col items-center justify-center text-center gap-2.5 hover:border-indigo-400/40 transition-colors">
+              <div class="w-full h-16 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden">
+                <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_4ERXUVIcfAxqMzbhG1ieoBncP7G7EFUkwtdluSt3yg&s=10" alt="Matter" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-xs font-semibold text-white leading-tight">Matter</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 flex flex-col items-center justify-center text-center gap-2.5 hover:border-indigo-400/40 transition-colors">
+              <div class="w-full h-16 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden">
+                <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo2uDaM3PL7PkfjkT5toiLN12ite03C6edXaeL0BECbw&s=10" alt="Apple HomeKit" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-xs font-semibold text-white leading-tight">Apple HomeKit</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 flex flex-col items-center justify-center text-center gap-2.5 hover:border-indigo-400/40 transition-colors">
+              <div class="w-full h-16 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden">
+                <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY88TOi7AgzH2xKcH_-S5nNerXzbJDcc1Gyh3NQHMx5g&s=10" alt="Google Home" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-xs font-semibold text-white leading-tight">Google Home</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 flex flex-col items-center justify-center text-center gap-2.5 hover:border-indigo-400/40 transition-colors">
+              <div class="w-full h-16 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden">
+                <img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/SmartThings_Logo_2024.svg/3840px-SmartThings_Logo_2024.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Samsung SmartThings" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-xs font-semibold text-white leading-tight">Samsung SmartThings</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 flex flex-col items-center justify-center text-center gap-2.5 hover:border-indigo-400/40 transition-colors">
+              <div class="w-full h-16 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden">
+                <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR49fHJdS5RAFqybzaTMW-035IXGxraomYGSg7HJLjwnw&s=10" alt="Alexa" class="w-full h-full object-contain" />
+              </div>
+              <span class="text-xs font-semibold text-white leading-tight">Alexa</span>
+            </div>
+          </div>
+          <p class="text-xs text-indigo-300 font-medium mt-4 text-center">And many more trusted wireless automation brands...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Networking & Solutions Section -->
+  <section id="networking" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Core Capabilities</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Networking &amp; Smart Infrastructure</h2>
+        <p class="text-slate-300 text-lg font-medium mt-3">Our Solutions</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div onclick="openSolution('networking')" class="glass rounded-2xl p-6 hover-lift cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="wifi" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Networking</h3>
+            <p class="text-sm text-slate-400">Enterprise-grade Wi-Fi, structured cabling, and dead-zone-free high-speed coverage across every floor.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 mt-5 group-hover:gap-2.5 transition-all">
+            View A Plus Networking <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+
+        <div onclick="openSolution('audio')" class="glass rounded-2xl p-6 hover-lift cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="music" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Multiroom Audio System</h3>
+            <p class="text-sm text-slate-400">Synchronized architectural audio across every room with independent playlists and crystal-clear sound.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 mt-5 group-hover:gap-2.5 transition-all">
+            Explore Brands <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+
+        <div onclick="openSolution('curtain')" class="glass rounded-2xl p-6 hover-lift cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="blinds" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Curtain Motor</h3>
+            <p class="text-sm text-slate-400">Whisper-quiet motorized curtains and blinds controlled by schedules, sunlight scenes, app, or voice.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 mt-5 group-hover:gap-2.5 transition-all">
+            Explore Brands <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+
+        <div onclick="openSolution('cctv')" class="glass rounded-2xl p-6 hover-lift cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="camera" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">CCTV</h3>
+            <p class="text-sm text-slate-400">High-definition smart surveillance cameras with night vision, motion alerts, and remote mobile viewing.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 mt-5 group-hover:gap-2.5 transition-all">
+            Explore Brands <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+
+        <div onclick="openSolution('security')" class="glass rounded-2xl p-6 hover-lift cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Security System</h3>
+            <p class="text-sm text-slate-400">Intelligent intrusion alarms, door/window sensors, motion detectors, and instant smartphone alerts.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400 mt-5 group-hover:gap-2.5 transition-all">
+            Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+
+        <div onclick="openSolution('theater')" class="glass rounded-2xl p-6 hover-lift cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="clapperboard" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Home Theater</h3>
+            <p class="text-sm text-slate-400">Immersive Dolby Atmos surround sound, 4K projection, acoustic design, and one-touch cinema scenes.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-400 mt-5 group-hover:gap-2.5 transition-all">
+            Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+
+        <div onclick="openSolution('vdp')" class="glass rounded-2xl p-6 hover-lift cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="video" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Video Door Phone</h3>
+            <p class="text-sm text-slate-400">Crystal-clear HD video intercoms with two-way audio, visitor recording, and remote door unlock.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 mt-5 group-hover:gap-2.5 transition-all">
+            Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+
+        <div onclick="openSolution('lighting')" class="glass rounded-2xl p-6 hover-lift cursor-pointer group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-yellow-500/15 border border-yellow-400/30 flex items-center justify-center text-yellow-400 mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="lightbulb" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Smart Lighting</h3>
+            <p class="text-sm text-slate-400">Dimmable LED scenes, tunable white &amp; RGB ambiance, motion sensors, and automated schedules.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-yellow-400 mt-5 group-hover:gap-2.5 transition-all">
+            Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voice Assistants Compatibility -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 border-y border-white/10 bg-slate-950/50">
+    <div class="max-w-7xl mx-auto text-center">
+      <h3 class="font-display text-2xl font-bold text-white mb-8">Works Seamlessly With Your Favorite Voice Assistants</h3>
+      <div class="flex flex-wrap justify-center gap-6">
+        <div class="flex items-center gap-3.5 bg-white text-slate-900 px-6 py-3 rounded-full font-semibold shadow-xl hover:-translate-y-1 transition-transform">
+          <img src="data:image/png;base64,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" alt="Amazon Alexa" class="w-8 h-8 object-contain rounded-full" />
+          <span>Amazon Alexa</span>
+        </div>
+
+        <div class="flex items-center gap-3.5 bg-white text-slate-900 px-6 py-3 rounded-full font-semibold shadow-xl hover:-translate-y-1 transition-transform">
+          <div class="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center shrink-0">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYYL_zY6wu6oWSSsX1lGJGlqD_IrV-Dk7D5vuAevL4xA&s=10" alt="Google Assistant" class="w-full h-full object-contain scale-90" />
+          </div>
+          <span>Google Assistant</span>
+        </div>
+
+        <div class="flex items-center gap-3.5 bg-white text-slate-900 px-6 py-3 rounded-full font-semibold shadow-xl hover:-translate-y-1 transition-transform">
+          <div class="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center shrink-0">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQlTCo9G-nhphTJ9HZpmXpwY_zNGANnYF6gK-FNWK1Gw&s=10" alt="Apple Siri" class="w-full h-full object-contain scale-125" />
+          </div>
+          <span>Apple Siri</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Contact Us</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Start Your Smart Home Journey</h2>
+        <p class="text-slate-400 mt-3">Reach out directly or send an inquiry and our team will contact you promptly.</p>
+      </div>
+
+      <!-- Inquiry Form (Top) -->
+      <div class="glass rounded-3xl p-6 sm:p-10 mb-6">
+        <h3 class="font-display text-2xl font-bold text-white mb-6">Request a Consultation</h3>
+        <form id="contactForm" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="name" class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2">Full Name *</label>
+              <input type="text" id="name" name="Name" required placeholder="Your name"
+                class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors" />
+            </div>
+            <div>
+              <label for="phone" class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2">Phone Number *</label>
+              <input type="tel" id="phone" name="Phone" required placeholder="e.g. 9108256293"
+                class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="email" class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2">Email Address</label>
+              <input type="email" id="email" name="Email" placeholder="you@example.com"
+                class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors" />
+            </div>
+            <div>
+              <label for="automationType" class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2">Automation Type *</label>
+              <select id="automationType" name="Automation Type" required
+                class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-white/10 text-white focus:outline-none focus:border-cyan-400 transition-colors">
+                <option value="Wired Home Automation">Wired Home Automation</option>
+                <option value="Wireless Home Automation">Wireless Home Automation</option>
+                <option value="Networking">Networking</option>
+                <option value="Multiroom Audio System">Multiroom Audio System</option>
+                <option value="Curtain & Gate Automation">Curtain &amp; Gate Automation</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2">Project Details</label>
+            <textarea id="message" name="Message" rows="4" placeholder="Tell us about your home size, location in Karnataka, and timeline..."
+              class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors resize-none"></textarea>
+          </div>
+
+          <div id="formFeedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+          <button type="submit" class="w-full py-4 rounded-xl font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Send Inquiry
+          </button>
+        </form>
+      </div>
+
+      <!-- Compact Contact & Social Buttons (Below Form) -->
+      <div class="space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a href="tel:+919108256293" onclick="handlePhoneClick(event)" class="glass rounded-xl p-2.5 flex items-center gap-2.5 hover-lift group">
+            <div class="w-7 h-7 rounded-lg bg-white p-0.5 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkKmoeMYyQHwTfq_lhnpjANrCxFQwAv1P9Bjp_jUwcHQ&s=10" alt="Phone" class="w-full h-full object-contain rounded" />
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[9px] uppercase tracking-wider text-slate-400">Mobile</span>
+              <span class="block font-display text-xs font-bold text-white leading-tight truncate">9108256293</span>
+              <span id="phoneHint" class="block text-[9px] text-cyan-400 truncate">Tap to call • Copy on PC</span>
+            </div>
+          </a>
+
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aplusautomain1@gmail.com&su=Smart%20Home%20Automation%20Inquiry" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-2.5 flex items-center gap-2.5 hover-lift group">
+            <div class="w-7 h-7 rounded-lg bg-white p-0.5 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0p3K1eVKZiUMf3Kwpj5w05O341MAgqJAuxwHPcJrDdQ&s" alt="Email" class="w-full h-full object-contain rounded" />
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[9px] uppercase tracking-wider text-slate-400">Email</span>
+              <span class="block font-display text-xs font-bold text-white leading-tight truncate">aplusautomain1@gmail.com</span>
+            </div>
+          </a>
+
+          <a href="https://share.google/xZhitlbQ86Etcgo8p" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-2.5 flex items-center gap-2.5 hover-lift group">
+            <div class="w-7 h-7 rounded-lg bg-white p-0.5 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrRgKiDb5gOLoUtW2oAoJZo2BXNxs6O861ZSSiv8cxHw&s=10" alt="Location" class="w-full h-full object-contain rounded" />
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[9px] uppercase tracking-wider text-slate-400">Location</span>
+              <span class="block font-display text-xs font-bold text-white leading-tight truncate">View on Google Maps</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <a href="https://wa.me/919108256293" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-2.5 flex items-center gap-2 hover-lift group">
+            <div class="w-7 h-7 rounded-lg bg-white p-0.5 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSso9qGIhD-dNbrK8u36-N0BUpAJ7d64_uNTl1QNi4dXQ&s=10" alt="WhatsApp" class="w-full h-full object-contain rounded" />
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[9px] uppercase tracking-wider text-slate-400">WhatsApp</span>
+              <span class="block font-display text-xs font-bold text-white leading-tight truncate">Chat Now</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/a_plus_smart_life/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-2.5 flex items-center gap-2 hover-lift group">
+            <div class="w-7 h-7 rounded-lg bg-white p-0.5 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" class="w-full h-full object-contain rounded" />
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[9px] uppercase tracking-wider text-slate-400">Instagram</span>
+              <span class="block font-display text-xs font-bold text-white leading-tight truncate">@a_plus_smart_life</span>
+            </div>
+          </a>
+
+          <a href="https://www.youtube.com/@aplusautomation7468" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-2.5 flex items-center gap-2 hover-lift group">
+            <div class="w-7 h-7 rounded-lg bg-white p-0.5 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" class="w-full h-full object-contain rounded" />
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[9px] uppercase tracking-wider text-slate-400">YouTube</span>
+              <span class="block font-display text-xs font-bold text-white leading-tight truncate">@aplusautomation74...</span>
+            </div>
+          </a>
+
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="glass rounded-xl p-2.5 flex items-center gap-2 hover-lift group">
+            <div class="w-7 h-7 rounded-lg bg-white p-0.5 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" class="w-full h-full object-contain rounded" />
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[9px] uppercase tracking-wider text-slate-400">Facebook</span>
+              <span class="block font-display text-xs font-bold text-white leading-tight truncate">A Plus Smart Life™</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PDF Brochures Modal -->
+  <div id="brochureModal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="closeBrochure()">
+    <div class="glass w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/15" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-2">Brochure</span>
+          <h2 class="font-display text-2xl font-bold text-white">Download Brochure</h2>
+          <p class="text-slate-400 text-sm mt-1">Download our latest brochure below.</p>
+        </div>
+        <button onclick="closeBrochure()" class="p-2 rounded-full bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white transition-colors" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Single PDF Brochure -->
+      <div class="space-y-3">
+        <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-3.5 flex items-center justify-between gap-3 hover:border-cyan-400/40 transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 shrink-0">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <span class="text-sm font-semibold text-white truncate">A Plus Brochure 2027-28.pdf</span>
+          </div>
+          <a href="A Plus Brochure 2027-28.pdf" download="A Plus Brochure 2027-28.pdf" class="px-4 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 text-xs font-semibold flex items-center gap-1.5 hover:from-cyan-300 hover:to-blue-500 transition-all shrink-0">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            Download
+          </a>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-5 mt-5 border-t border-white/10">
+        <button onclick="closeBrochure()" class="px-5 py-2.5 rounded-full bg-white/10 text-white text-sm font-medium hover:bg-white/20 transition-colors">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signature Projects Modal -->
+  <div id="projectsModal" class="hidden fixed inset-0 z-[145] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="closeProjectsModal()">
+    <div class="glass w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/15" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-2">Our Portfolio</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Signature Projects</h2>
+          <p class="text-slate-400 text-sm mt-1">Trusted by iconic residences, luxury showrooms, and landmark enterprises.</p>
+        </div>
+        <button onclick="closeProjectsModal()" class="p-2 rounded-full bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white transition-colors" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5">
+        <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-4 flex flex-col items-center justify-center text-center gap-3 hover:border-cyan-400/40 transition-colors">
+          <div class="w-full h-24 rounded-xl bg-white p-3 flex items-center justify-center overflow-hidden">
+            <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKleSonbdndnVfQIVNQFtLt0WzaFz3J0ro8UFRDUrydg&s=10" alt="Kalyan Jewellers" class="w-full h-full object-contain" />
+          </div>
+          <span class="text-sm font-semibold text-white">Kalyan Jewellers</span>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-4 flex flex-col items-center justify-center text-center gap-3 hover:border-cyan-400/40 transition-colors">
+          <div class="w-full h-24 rounded-xl bg-white p-3 flex items-center justify-center overflow-hidden">
+            <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLTM8n1Qwu4pUzH38pCRCZ8Umo8gubi1CaJk9hUZ-DOQ&s=10" alt="GMR Residence" class="w-full h-full object-contain" />
+          </div>
+          <span class="text-sm font-semibold text-white">GMR Residence</span>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-4 flex flex-col items-center justify-center text-center gap-3 hover:border-cyan-400/40 transition-colors">
+          <div class="w-full h-24 rounded-xl bg-white p-3 flex items-center justify-center overflow-hidden">
+            <img loading="lazy" src="data:image/jpeg;base64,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" alt="Hampi Palace" class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-14 h-14 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center font-display font-bold text-slate-950 text-lg">
+              HP
+            </div>
+          </div>
+          <span class="text-sm font-semibold text-white">Hampi Palace</span>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-4 flex flex-col items-center justify-center text-center gap-3 hover:border-cyan-400/40 transition-colors">
+          <div class="w-full h-24 rounded-xl bg-white p-3 flex items-center justify-center overflow-hidden">
+            <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPttzapxAMEsAdKIr6Am4hm5gMgMr8SiSzFdYDZZx1Lg&s=10" alt="MIC International Pvt Ltd" class="w-full h-full object-contain" />
+          </div>
+          <span class="text-sm font-semibold text-white">MIC International Pvt Ltd</span>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-6 mt-6 border-t border-white/10">
+        <button onclick="closeProjectsModal()" class="px-5 py-2.5 rounded-full bg-white/10 text-white text-sm font-medium hover:bg-white/20 transition-colors">Close</button>
+        <a href="#contact" onclick="closeProjectsModal()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 text-sm font-semibold hover:from-cyan-300 hover:to-blue-500 transition-all">Start Your Project</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expert Insights Modal -->
+  <div id="insightsModal" class="hidden fixed inset-0 z-[145] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="closeInsightsModal()">
+    <div class="glass w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/15" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-2">Leadership &amp; Vision</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Expert Insights</h2>
+          <p class="text-slate-400 text-sm mt-1">Perspectives from our leadership and industry partners.</p>
+        </div>
+        <button onclick="closeInsightsModal()" class="p-2 rounded-full bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white transition-colors" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Person 1 -->
+        <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-cyan-400/40 transition-colors">
+          <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+            <img loading="lazy" src="person1.jpeg" alt="Jayaprakash Chinnamuthu" class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-slate-400">
+              <i data-lucide="user" class="w-12 h-12"></i>
+            </div>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Jayaprakash Chinnamuthu</h3>
+            <p class="text-cyan-400 text-sm font-semibold mt-1">Director - Residential &amp; Strategic Initiatives, India</p>
+            <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Crestron Electronics.</p>
+            <blockquote class="mt-4 pl-4 border-l-2 border-cyan-400/60 text-slate-200 text-sm sm:text-base italic leading-relaxed text-left space-y-2">
+              <p>"When choosing the brain of a smart home, three pillars matter most:</p>
+              <p>1. Reliability — A home is built to last. Its core system should be rigorously tested to endure just as long.</p>
+              <p>2. Scalability — Your setup should grow with you. Adding new lights or devices shouldn't require ripping out the hardware.</p>
+              <p>3. Security — Often overlooked, network security is critical. Protecting your data and privacy starts at the core."</p>
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Person 2 -->
+        <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-cyan-400/40 transition-colors">
+          <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+            <img loading="lazy" src="person2.jpeg" alt="Ravindra N V" class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-slate-400">
+              <i data-lucide="user" class="w-12 h-12"></i>
+            </div>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Pavan Jain</h3>
+            <p class="text-cyan-400 text-sm font-semibold mt-1">Director</p>
+            <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Founder, A Plus Automation</p>
+            <blockquote class="mt-4 pl-4 border-l-2 border-cyan-400/60 text-slate-200 text-sm sm:text-base italic leading-relaxed text-left">
+              "A smart home unites your lighting, curtains, climate, and security into one seamless system. Control every detail effortlessly via touch panel, mobile app, or voice—from anywhere in the world. Built around your routine, it elevates comfort, strengthens security, and saves energy automatically. Intelligent, effortless living, engineered for modern spaces."
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Person 3:  -->
+        <div class="rounded-2xl bg-slate-900/75 border border-cyan-400/30 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-cyan-400/60 transition-colors">
+          <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+            <img loading="lazy" src="person3.jpg" alt="Pavan Jain" class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-slate-400">
+              <i data-lucide="user" class="w-12 h-12"></i>
+            </div>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Ravindra N V</h3>
+            <p class="text-cyan-400 text-sm font-semibold mt-1">Techno Commercial Lead</p>
+            <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Cavitak</p>
+            <blockquote class="mt-4 pl-4 border-l-2 border-cyan-400/60 text-slate-200 text-sm sm:text-base italic leading-relaxed text-left">
+              "Home automation is not just about controlling lights and appliances through your mobile. It's about making your home understand your lifestyle, respond to your needs and take care of everyday tasks automatically."
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Person 4 -->
+        <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-cyan-400/40 transition-colors">
+          <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+            <img loading="lazy" src="person4.jpeg" alt="Person 4" class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-slate-400">
+              <i data-lucide="user" class="w-12 h-12"></i>
+            </div>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Syed Rafi</h3>
+            <p class="text-cyan-400 text-sm font-semibold mt-1">Head of Technical Operations </p>
+            <p class="text-slate-400 text-xs sm:text-sm mt-0.5">A Plus Automation</p>
+            <blockquote class="mt-4 pl-4 border-l-2 border-cyan-400/60 text-slate-200 text-sm sm:text-base italic leading-relaxed text-left">
+              "15 years in Home Automation & AV taught me one thing: anyone can sell smart gear, not everyone can make it effortless. Pick the right brand. Master the tech. Nail the execution. Because at the end of the day, the only flex that matters is a client who lives comfortably—backed by service that actually lasts."
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-6 mt-6 border-t border-white/10">
+        <button onclick="closeInsightsModal()" class="px-5 py-2.5 rounded-full bg-white/10 text-white text-sm font-medium hover:bg-white/20 transition-colors">Close</button>
+        <a href="#contact" onclick="closeInsightsModal()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 text-sm font-semibold hover:from-cyan-300 hover:to-blue-500 transition-all">Consult an Expert</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Download Modal -->
+  <div id="appModal" class="hidden fixed inset-0 z-[145] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="closeAppModal()">
+    <div class="glass w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/15" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-2">Download App</span>
+          <h2 class="font-display text-2xl font-bold text-white">A Plus Smart Life™ App</h2>
+          <p class="text-slate-400 text-sm mt-1">Control your smart home anytime, anywhere.</p>
+        </div>
+        <button onclick="closeAppModal()" class="p-2 rounded-full bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white transition-colors" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="https://play.google.com/store/apps/details?id=com.aarohi.smart&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-slate-900/75 border border-white/10 p-4 flex flex-col items-center justify-center text-center gap-3 hover:border-cyan-400/40 transition-colors group">
+          <div class="w-full h-16 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden">
+            <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play Store" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <span class="block text-sm font-semibold text-white">Google Play</span>
+            <span class="block text-xs text-cyan-400 mt-0.5">Download for Android</span>
+          </div>
+        </a>
+
+        <a href="https://apps.apple.com/in/app/a-plus-smart-life/id6444023701" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-slate-900/75 border border-white/10 p-4 flex flex-col items-center justify-center text-center gap-3 hover:border-cyan-400/40 transition-colors group">
+          <div class="w-full h-16 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden">
+            <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJAgXskP4ksqkjYdDe4Wtv5XpXtnCRC5nA9aw8rjpjcw&s=10" alt="Apple App Store" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <span class="block text-sm font-semibold text-white">App Store</span>
+            <span class="block text-xs text-cyan-400 mt-0.5">Download for iOS</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Solution Details Modal -->
+  <div id="solutionModal" class="hidden fixed inset-0 z-[145] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="closeSolution()">
+    <div class="glass w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/15" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+        <div>
+          <span id="solTag" class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-2"></span>
+          <h2 id="solTitle" class="font-display text-2xl sm:text-3xl font-bold text-white"></h2>
+        </div>
+        <button onclick="closeSolution()" class="p-2 rounded-full bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white transition-colors" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p id="solDescription" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6"></p>
+
+      <h3 class="font-display text-lg font-semibold text-white mb-4">Brands We Offer</h3>
+      <div id="solBrandsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+
+      <div class="flex justify-end gap-3 pt-6 mt-6 border-t border-white/10">
+        <button onclick="closeSolution()" class="px-5 py-2.5 rounded-full bg-white/10 text-white text-sm font-medium hover:bg-white/20 transition-colors">Close</button>
+        <a href="#contact" onclick="closeSolution()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 text-sm font-semibold hover:from-cyan-300 hover:to-blue-500 transition-all">Inquire Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 text-center text-sm text-slate-400">
+    <p>&copy; <span id="year"></span> <strong class="text-white">A Plus Smart Life™</strong>. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function renderIcons() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }
+    renderIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Animated counter for hero stats
+    function animateCounters() {
+      const counters = document.querySelectorAll('.counter');
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // Smooth ease-out curve
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          counter.textContent = Math.floor(easeOut * target);
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target;
+          }
+        }
+        requestAnimationFrame(updateCounter);
+      });
+    }
+    window.addEventListener('DOMContentLoaded', animateCounters);
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function openGroupMenu() {
+      document.getElementById('groupMenuBackdrop').classList.remove('hidden');
+      document.getElementById('groupMenuDrawer').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeGroupMenu() {
+      document.getElementById('groupMenuBackdrop').classList.add('hidden');
+      document.getElementById('groupMenuDrawer').classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      const wiredPanel = document.getElementById('panelWired');
+      const wirelessPanel = document.getElementById('panelWireless');
+      const wiredBtn = document.getElementById('tabWiredBtn');
+      const wirelessBtn = document.getElementById('tabWirelessBtn');
+
+      if (tab === 'wired') {
+        wiredPanel.classList.remove('hidden');
+        wirelessPanel.classList.add('hidden');
+        wiredBtn.className = 'px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 shadow-lg shadow-cyan-500/20 transition-all';
+        wirelessBtn.className = 'px-6 py-3 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white transition-all';
+      } else {
+        wirelessPanel.classList.remove('hidden');
+        wiredPanel.classList.add('hidden');
+        wirelessBtn.className = 'px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 shadow-lg shadow-cyan-500/20 transition-all';
+        wiredBtn.className = 'px-6 py-3 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white transition-all';
+      }
+    }
+
+    function openBrochure() {
+      document.getElementById('brochureModal').classList.remove('hidden');
+    }
+
+    function closeBrochure() {
+      document.getElementById('brochureModal').classList.add('hidden');
+    }
+
+    const solutionsData = {
+      networking: {
+        tag: 'A Plus Networking',
+        title: 'A Plus Networking',
+        description: 'We design and deploy reliable, enterprise-grade networking systems for smart homes, villas, and commercial spaces. From structured CAT6/fiber cabling and managed switches to seamless mesh Wi-Fi access points, our networking ensures zero dead zones and ultra-fast connectivity across every floor.',
+        brands: [
+          { name: 'NETGEAR', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZb8h21YKXCgwUmBKD7oLrKoqkaxsJs-JMs6R_kUeJ5Q&s=10' },
+          { name: 'D-Link', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRd9EApaECIZvEKefYzoWsJFHUGNRf-dnjv4LdBNpaewg&s=10' },
+          { name: 'TP-Link', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0St-hs4aiPBX78CZuM9ngwDj4gNgUQTBkDla_hV2mRw&s' }
+        ]
+      },
+      audio: {
+        tag: 'A Plus Audio',
+        title: 'Multiroom Audio System',
+        description: 'Transform your space with synchronized, high-fidelity architectural sound. Play the same music across your entire home or let every family member enjoy independent playlists in each room — all controlled effortlessly from your phone, wall panel, or voice assistant.',
+        brands: [
+          { name: 'Crestron', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbWgUPSKpXZ3KQWnrDPrlvNkwoUoPe3cckAYTFAFDB4Q&s=10' },
+          { name: 'YAMAHA', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGEhYikZ1GjSnbjyfoZOF7KyJ-xpYbtaq-U60wKPJjSg&s=10' },
+          { name: 'WIM', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfvYqEqmWJyGrIWd6vholPB2t7VW1_SHa5wEsSSn7jHQ&s=10' },
+          { name: 'Rokiot', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxKIZw7m0qrECNwlar49Hf3CQG_phoQ_EYWXjbcSv4vQ&s=10' }
+        ]
+      },
+      curtain: {
+        tag: 'Smart Shading',
+        title: 'Curtain Motor',
+        description: 'Upgrade your interiors with whisper-quiet motorized curtains and blinds. Automate opening and closing based on sunrise/sunset schedules, movie night scenes, touch switches, mobile apps, or voice commands through Alexa, Google Assistant, and Siri.',
+        brands: [
+          { name: 'Somfy', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLm4ioiJofwnnwfRyNRFFutgGZ0CK573q0nov3DlMa-ZY8xDHAQMONm98&s=10' },
+          { name: 'A Plus Smart Life™', logo: 'logo.png', isOwnBrand: true, zoom: 'scale-125' }
+        ]
+      },
+      cctv: {
+        tag: 'Smart Surveillance',
+        title: 'CCTV & Security Cameras',
+        description: 'Protect what matters most with crystal-clear HD and IP surveillance systems. Enjoy 24/7 recording, smart motion detection alerts, color night vision, and secure live viewing from anywhere in the world right on your smartphone.',
+        brands: [
+          { name: 'A Plus Smart Life Camera', logo: 'logo.png', isOwnBrand: true, zoom: 'scale-125' },
+          { name: 'Hikvision', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWEbIYhQtx33RXeVN0dmwgAhfXZ0uCGZtaE8wExu8v9w&s=10' },
+          { name: 'CP Plus', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYO9Z1ZfvBAeRuPZntIwciGkHJ4V9UMWOGhn1A9oWrSw&s=10' },
+          { name: 'Sniper', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQreRKTr6FoD44Y9mYp0Y1qO4JdR6b6_qFroOavYJrxEQ&s' }
+        ]
+      },
+      security: {
+        tag: 'Smart Protection',
+        title: 'Security System',
+        description: 'Safeguard your home and family 24/7 with integrated intrusion detection. Our security systems combine magnetic door/window sensors, PIR motion detectors, gas/smoke alarms, glass-break sensors, and loud sirens with instant real-time alerts on your smartphone.',
+        brands: [
+          { name: 'AJAX', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3cUzz5JsjDanZWBl7Uj_dVjBotkJA9pRptJMCu17bxK09BTk8Lh1_pRmG&s=10' },
+          { name: 'A Plus Smart Life™', logo: 'logo.png', isOwnBrand: true, zoom: 'scale-125' },
+          { name: 'Hikvision', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWEbIYhQtx33RXeVN0dmwgAhfXZ0uCGZtaE8wExu8v9w&s=10' },
+          { name: 'Godrej', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPtkA3mN1aiTn64t_0Ps1nWiqv9djWMw98QFYRvUw8PQ&s=10' },
+          { name: 'Yale', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPaDZu2BT-nnm049ylRJPSeC8phsiCd-hvFkD1_tFBNA&s=10' },
+          { name: 'QUBO', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_xGtdoM3dN0aelIUmrslSKi_bWzHyYZzqdUTZfwje3A&s=10' }
+        ]
+      },
+      theater: {
+        tag: 'Private Cinema',
+        title: 'Home Theater',
+        description: 'Bring the magic of the big screen into your home. We design custom acoustic rooms with 4K/8K projectors, motorized screens, Dolby Atmos surround speakers, and one-touch automation that dims the lights and closes the curtains as the movie begins.',
+        brands: [
+          { name: 'JBL', logo: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAO0AAACUCAMAAABIvl60AAAAk1BMVEX/ZgD/////YwD/XgD/7ef/VQD/ZCD/3tH/v6j/ybz/axf/wq3/byj/0cL/TQD/bR7/5dz/+vj/rpv/y7n/oXz/mG//vKz/bS7/bjT/8+//aib/x7P/1sn/oYP/u6L/sJL/djb/hlb/jmP/tKD/p4b/tZv/Xxf/fkb/pov/cET/l3j/ZzT/eT7/iV3/i2n/fk3/QAAzvXlfAAAGf0lEQVR4nO2cfV+yPBSAxwZSmggqJonmG2mW2ff/dA+YIDtjiNwjl8+5/urnsO1yvGw7hxGCIAiCIAiCIAiCIAiCIAiCIAiC/I+hcmTHKK/zn/9h5YqfpDz3Tsf0QEGbazg7YQGSzyQe8B82LZlhzbpSfHY8hG1D7uNwmNPtzTeLpb+bbrf91WqUsVr1t1N/MaextaDcAnVO2r/Vu8w3ZLiLH1vrERTMMlu6tl3XNc0g8DyPP8jzAtN17e5o+ulYvE3L5g8Ner92Lr8FMtuRRS7Zso70tzprB2b07OR9oK35a30bd4+kleapa0ttHy7bHuk+Mz1s373iBj46RGb7drVtdlnc2Ja0Z4XNC7LmKbGNezdTuqUt+yrs3NBKDxBtWzVsjV3Wube0pU+Dosadzzw1fWt0s9/olraETQs613ayckW2xkfqdFNb+mmLTducbyqC7YP0TA79Ycqr8GRbaGFLrJUgazq54uq2Dw4744KvRekPeFtbuoENM5a5+q+w7Vi5rw3BBdJNC29rSyx4n3Jb+dJ6tpQBW1cTW7YHF9k0X31NW+KYfGGQXh03tiUWX7/7rsQWXh/a2PIzoVeu9ruzJU7+GsuPack92rJhrvaIkxVtO3/dlji5rt03ZKvJPZkkKzZZ5RMGiu7Plo7TuoNlU7b6nMnkLR1hdIHsXdqyr5+qPdi1d2lLx+GxateBJfdoS9juWPUedu192tJD0ohA6FrRdvKSFl1l6+lkS1gyzfWFrlVmq82s4KfpS9MwLfFzVbamVraEPRpDsWuV2dr6jC6ObZ/yU70TqmxDvWxJe9Eu+FSwHdSz1WWl5ghljBaGXFXZTjSyZe39br0efh0E3wLb9JCrbB/0sbW+Oj/LSO7r5tKsoKotWOya6bHCmhhtz0tm9vLC/LairQXWHF91sXX6+ZaZ+/KVmmq2bKmpLVvyJ104Ll1zlNvOvrMkE+cbxlt8XWxDWcOutDUng5QJjAOZ2Z38trbJkJHHLo0VyG1LMDdaRKtjnb4Q0vxQbOt1N3pkIsQ6I6F1+QtXga25bumRZVJsO1dqG2x0ySAihfHbD7V9G/qWNn3LpvL7pxpbw7M/z4/iG0ere/DRGJU+gc7JQNfkXfha5NQkPhF/Uw4OpaMLuW1gJwmgoesWpRNm//TWI0fGBec9Llh9je3s20mGUU5vubKFp5ouI0fCnnO6Xr9V1zYdJ1NmjSOoq8/8lr1E6cnn+rxsHdsYasFreqCNLaH0sA7NwBz4Y5j5Xs9WzDLRbKXmLYaJWf41bbVfhStGla1mK6wSVNnqki9VjipbzWIFElTZ6hUHkiHYhvVs9YrxyVBlq1X8Vgranor+pi3l38K7sHresC0taYsS2edtP4/PhfqU2VabA9HNimuMcl224OejnV6+VLQd17NNB6XltvDNQjER5F9tQawgKp/x2TVtSR1bT72tz9uuy+NAdW2f0PYGtkPedoq292O7+xXbnia2v3Pd6nJPBk+gC++M1LWtNptv3haMLmblY6m6ttVGjo3b0jkfrj4Heu7SlvK29mcTthVn843bwoZdiAPVtJWv1HD7XXCvJjVjC9JM9qUxPreerXSFNeDy0VjUtC2MYkQq+vYb5K5IIyMelycM3qBswBacPYaZy6mhcxjdrbbm6OyqZocZ3ZwRZeCnUG9LKWjZMGs2ZcJ+GPIdIDrOaQ8lZsGYsGEspbZmLtfQAW8+N2ArPi3m7NTsl8iAnKPs0Hby8T4ej9/fD8OBuM+CdE+E+NqYnzJnKTzLGrEVK/EPzy8v88NO3C/BPd+xxUyEIKZ4K5igxNawv9rHnQXeX2FJE7YUJpzGUt3BIIRJcgmr8y1Mze4ex9+is/X9XV8sacKWWMKPKsPOPS+usV1Ls0xSYbPopGjElrYL928paFM+e/kKW/uccCaxLaYRW0JbO+m+WvnKubfMq9va56ROHWzjpjNxtxVIh1/NrmrrdfIhfy1s44vXGrqSO2p8VbmDIQOvgsW2ksN/Wuolt2jTnHzyeY6heQWN2cbNdw6r0OZvF17g2mFnOLccYdme7qPVqPP4GJ6wjxz/7D5ORtHW3282cxjeoL1raDRGRC3rabmNHQaDbvwM6oxWW3/RK9qoMOEUP3Kc4/6N6QiBseMnP3s6FnyxZMfMkj00G4ImW1Ey0u712omOfBdK+L1f33tTHX+13QiCIAiCIAiCIAiCIAiCIAiCIMg98R+Nz482PJ9dVQAAAABJRU5ErkJggg==' },
+          { name: 'Marantz', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd-e9QELmaqqXMqUH2ZVGKsB4nxC78bcfsOyw_ofuf9Q&s', zoom: 'scale-[1.75]' },
+          { name: 'Denon', logo: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKUAAACUCAMAAADF0xngAAAAY1BMVEX///8AAAD5+fnx8fEzMzPk5ORYWFhSUlLKysqVlZUgICAqKiqjo6MXFxft7e1ubm5oaGixsbE7Ozve3t6bm5tERETX19d5eXm7u7uHh4djY2PCwsKqqqpJSUmOjo5zc3MODg667vucAAAEp0lEQVR4nO2Y69KjKBBAAcWQaEy83xPf/ylXQJCLmY/sbs3UVPX5SQIcG7oFEQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCIX9aIADa9yz6j2Pk4X8l7VRkWdEz6gYn+oVFNdd1X+g/RFdNXbTe7PPravFiYuZHezJywf9L7TaajSmWLF1ve7LH2UPV3IQU+fJOaK+HWbFB+rbDTBbscBXNl1vlT/DgvzOzJRruVufG8mTr4Eczv3ENOkWX2xTV2vLmaCyF0ZVczi0TfPOjyS3vpuWcur1xZ8Sapfjhaebx9q846mk3Pdsjlq4lxo9j3T9b4pK6E7iWtTfyRnIMvlni7oMlrSs0ZfoZhOW94ZRaWE/1C0uM3UW3LfNEdrgv7zrL6m5Ro2tNbokT52F3SxQV2XS0CstLRTeqqd6lYjWXsEzrQjO3h2XJ7Alsy26PXZ/LvUgn1aI0haW76MrSRlqqVsJkuqTUsCy9TJGWeLX3pmWZyUCa6UJYIxoHy9LcA4GW21CD3Jshlk5Gm5ZMJHfqpFj+NHvtlng0Fz3Mcte8sSDL1Ng7lqXQSZnbMRJb6kIsS5wY0wdabiWb9+xIiCXG/dFqWDLx2+T2294pxg/aEi/HoodabtV2a2pomOV6aBqWIlEWX3IvTzIEhyVO9BTBlijRm0dYNl5llJZyB98L3zKKP4QSoTbWzy0rkUzXWGVZuOXM+9XaUleiWcVNWqKXDITSPCyn1dltxgM+9D4Rlu+9ri7Vt5ZiV43a8qCxLAmS0cSzaymWdTg/IIrfMm35VOV/31fhltVdGTmWF8eSyEK9Zo7ly3B36cXGPCwJonKSJv/OMuLd4wBLpBY9I5Ylj7GRVhZioRJiWCIyyr3Z/j+W7orrl4DYxWGWrXhcy1JHk3694ou2TF+15Kry5LDU0Xx5K16gU3o/lltcRE7xd9WX2dNpy8Y7wZuWZNe8ore2vMqGU0T2vB1Lddwu2+i7SlRoy09Vfc9htehZpy1FvPwTrvj3Q2eWaYmo2puXQEvhcD+q+g+WetGx7pbz+U9O82iv6rLgW5YqhfAt0HISOycPtyS1YymvQN45nCM2wyX3LVE+6lECLKNRJW2oJRJb0rQUS469N6s6bcj66lgamgEnNzFjTL+y1IuuTm6itLi3hS0CIkni/NQSkWeoZd4ZTxtuqV6WylIG8+nMtp+C90rqWaqC9OONIivF39R9Ptxy11SWckWcaFayeHfkk6V6jA+WLYcVw37Pe+jE825n1SdLmRf63iPXFq+1ekTSXuXgo3U7ezqjdJ8t1zLe0IdSPc7JTTf7aCnq5nGHbPfPGk03M0rZ3JX7CPZN17UUuXtuaREbh5lvLMVrxfhqUCVuX87T/mrgWYqH/dnyZe7C7yy3l6X5bSMa3c7b6Mb855YIjSeW5hhrM9vFgzTuNPIIv5xa8oJkXhvJVNqdE+tSyXiARn+UqLu5ltGcaZhfhovMpm518+lp4mVfbsnULftHvXUZnIsv5QOenu+GL76P/huIFxo6za+hG+bp5E0UPspv4W/4Rg4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4p/AIcbPoIwBWRvAAAAAElFTkSuQmCC' },
+          { name: 'Epson', logo: 'data:image/png;base64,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' },
+          { name: 'Sony', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlKMqN8lKiwDCU1Z2ejG2OGsAoWdd-gUNN3e5UMPmWJQ&s=10' },
+          { name: 'DNI', logo: 'https://www.dnibangalore.com/img/logo.png', bg: 'bg-slate-900 border border-white/10' }
+        ]
+      },
+      vdp: {
+        tag: 'Smart Entry',
+        title: 'Video Door Phone',
+        description: 'Always know who is at your doorstep before you open the door. Our smart video door phones feature HD night-vision cameras, clear two-way audio, automatic visitor snapshots, and remote door unlocking straight from your indoor monitor or mobile app.',
+        brands: [
+          { name: 'BAS-IP', logo: 'data:image/png;base64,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' },
+          { name: 'QUBO', logo: 'data:image/jpeg;base64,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' },
+          { name: 'Godrej', logo: 'data:image/png;base64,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' },
+          { name: 'Hikvision', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWEbIYhQtx33RXeVN0dmwgAhfXZ0uCGZtaE8wExu8v9w&s=10' },
+          { name: 'A Plus Smart Life™', logo: 'logo.png', isOwnBrand: true, zoom: 'scale-125' }
+        ]
+      },
+      lighting: {
+        tag: 'Intelligent Ambiance',
+        title: 'Smart Lighting',
+        description: 'Set the perfect mood for every moment with automated dimming, warm-to-cool white tuning, and vibrant RGB strips. Create custom scenes for mornings, dining, or movie nights, and control everything via sleek touch switches, schedules, occupancy sensors, or voice.',
+        brands: [
+          { name: 'KAD LED', logo: 'https://www.kadledsolutions.com/images/logo.webp' },
+          { name: 'A Plus Smart Life™', logo: 'logo.png', isOwnBrand: true, zoom: 'scale-125' }
+        ]
+      }
+    };
+
+    function openSolution(key) {
+      const data = solutionsData[key];
+      if (!data) return;
+
+      document.getElementById('solTag').textContent = data.tag;
+      document.getElementById('solTitle').textContent = data.title;
+      document.getElementById('solDescription').textContent = data.description;
+
+      const grid = document.getElementById('solBrandsGrid');
+      grid.innerHTML = data.brands.map(brand => `
+        <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-4 flex flex-col items-center justify-center text-center gap-3 hover:border-cyan-400/40 transition-colors">
+          <div class="w-full h-20 rounded-xl ${brand.bg || 'bg-white'} p-2.5 flex items-center justify-center overflow-hidden">
+            <img loading="lazy" src="${brand.logo}" alt="${brand.name}" class="w-full h-full object-contain ${brand.zoom || ''}"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-display font-bold text-slate-950 text-base">
+              ${brand.isOwnBrand ? 'A+' : brand.name.slice(0, 2).toUpperCase()}
+            </div>
+          </div>
+          <span class="text-sm font-semibold text-white">${brand.name}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('solutionModal').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeSolution() {
+      document.getElementById('solutionModal').classList.add('hidden');
+    }
+
+    function openAppModal() {
+      document.getElementById('appModal').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeAppModal() {
+      document.getElementById('appModal').classList.add('hidden');
+    }
+
+    function openProjectsModal() {
+      document.getElementById('projectsModal').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeProjectsModal() {
+      document.getElementById('projectsModal').classList.add('hidden');
+    }
+
+    function openInsightsModal() {
+      document.getElementById('insightsModal').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeInsightsModal() {
+      document.getElementById('insightsModal').classList.add('hidden');
+    }
+
+    function handlePhoneClick(e) {
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      if (!isMobile) {
+        e.preventDefault();
+        const tempInput = document.createElement('input');
+        tempInput.value = '9108256293';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        const hint = document.getElementById('phoneHint');
+        if (hint) {
+          hint.textContent = 'Number copied: 9108256293';
+          hint.classList.add('text-emerald-400');
+          setTimeout(() => {
+            hint.textContent = 'Tap to call on mobile • Click to copy on PC';
+            hint.classList.remove('text-emerald-400');
+          }, 2500);
+        }
+      }
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const type = document.getElementById('automationType').value;
+      const message = document.getElementById('message').value.trim();
+      const feedback = document.getElementById('formFeedback');
+
+      if (!name || !phone || phone.length < 8) {
+        feedback.className = 'rounded-xl p-4 text-sm font-medium bg-red-500/15 border border-red-400/30 text-red-300';
+        feedback.textContent = 'Please enter your full name and a valid phone number.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      const subject = encodeURIComponent(`New Inquiry: ${type} - ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nPhone: ${phone}\nEmail: ${email || 'Not provided'}\nAutomation Type: ${type}\n\nProject Details:\n${message || 'Please contact me regarding my smart home project.'}`
+      );
+
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = `mailto:aplusautomain1@gmail.com?subject=${subject}&body=${body}`;
+      } else {
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=aplusautomain1@gmail.com&su=${subject}&body=${body}`, '_blank', 'noopener,noreferrer');
+      }
+
+      feedback.className = 'rounded-xl p-4 text-sm font-medium bg-emerald-500/15 border border-emerald-400/30 text-emerald-300';
+      feedback.textContent = `Thank you, ${name}! Your inquiry is ready to send in Gmail to aplusautomain1@gmail.com.`;
+      feedback.classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
