@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Plus Smart Life™ </title>
+  <title>A Plus Smart Life™ | Wired &amp; Wireless Home Automation</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -119,6 +119,9 @@
 </head>
 <body class="antialiased overflow-x-hidden">
 
+  <!-- Animated Connected Blinking Dots Background -->
+  <canvas id="dots" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
   <!-- Navigation Bar -->
   <header class="sticky top-4 z-50 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto glass rounded-full px-5 sm:px-7 h-20 flex items-center justify-between gap-4 shadow-lg shadow-slate-900/5">
@@ -195,7 +198,7 @@
   </aside>
 
   <!-- Hero Section -->
-  <section id="home" class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8">
+  <section id="home" class="relative z-10 pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
         <div class="max-w-3xl">
@@ -236,7 +239,7 @@
   </section>
 
   <!-- About Section: Wired vs Wireless -->
-  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+  <section id="about" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-4xl mx-auto mb-12">
         <span class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">About Our Systems</span>
@@ -367,7 +370,7 @@
   </section>
 
   <!-- Networking & Solutions Section -->
-  <section id="networking" class="py-20 px-4 sm:px-6 lg:px-8">
+  <section id="networking" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">Core Capabilities</span>
@@ -484,7 +487,7 @@
   </section>
 
   <!-- Voice Assistants Compatibility -->
-  <section class="py-12 px-4 sm:px-6 lg:px-8">
+  <section class="relative z-10 py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto glass rounded-3xl px-6 py-12 sm:px-10 sm:py-14 text-center">
       <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-8">Works Seamlessly With Your Favorite Voice Assistants</h3>
       <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
@@ -511,7 +514,7 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+  <section id="contact" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">Contact Us</span>
@@ -724,7 +727,7 @@
           <div class="w-full h-24 rounded-xl bg-white p-3 flex items-center justify-center overflow-hidden">
             <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPttzapxAMEsAdKIr6Am4hm5gMgMr8SiSzFdYDZZx1Lg&s=10" alt="MIC International Pvt Ltd" class="w-full h-full object-contain" />
           </div>
-          <span class="text-sm font-semibold text-white">MIC International Pvt Ltd</span>
+          <span class="text-sm font-semibold text-white">MCI International Pvt Ltd</span>
         </div>
       </div>
 
@@ -901,11 +904,72 @@
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-amber-500/15 py-8 text-center text-sm text-stone-400">
+  <footer class="relative z-10 border-t border-amber-500/15 py-8 text-center text-sm text-stone-400">
     <p>&copy; <span id="year"></span> <strong class="text-white">A Plus Smart Life™</strong>. All rights reserved.</p>
   </footer>
 
   <script>
+    // Animated connected blinking dots background
+    (function () {
+      const canvas = document.getElementById('dots');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let dots = [], w = 0, h = 0;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resize() {
+        w = innerWidth;
+        h = innerHeight;
+        const r = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * r);
+        canvas.height = Math.round(h * r);
+        ctx.setTransform(r, 0, 0, r, 0, 0);
+        dots = Array.from(
+          { length: Math.max(18, Math.min(75, Math.round(w * h / 11000))) },
+          (_, i) => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            p: Math.random() * 6.28,
+            s: 0.7 + Math.random() * 0.7,
+            orange: i % 3 === 0
+          })
+        );
+      }
+
+      addEventListener('resize', resize);
+      resize();
+
+      function draw(t) {
+        ctx.clearRect(0, 0, w, h);
+        dots.forEach((a, i) => {
+          for (let j = i + 1; j < dots.length; j++) {
+            const b = dots[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 115) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.lineWidth = 0.7;
+              ctx.strokeStyle = 'rgba(105,145,177,' + (0.24 * (1 - dist / 115)) + ')';
+              ctx.stroke();
+            }
+          }
+          const pulse = reduce ? 0.6 : (Math.sin(t * 0.0018 * a.s + a.p) + 1) / 2;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, 1.1 + pulse * 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = a.orange
+            ? 'rgba(255,96,71,' + (0.3 + 0.65 * pulse) + ')'
+            : 'rgba(53,153,211,' + (0.3 + 0.65 * pulse) + ')';
+          ctx.shadowColor = a.orange ? '#ff674b' : '#5bb8ff';
+          ctx.shadowBlur = 4 + pulse * 13;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+        if (!reduce) requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+
     function renderIcons() {
       if (typeof lucide !== 'undefined' && lucide.createIcons) {
         lucide.createIcons();
@@ -1053,7 +1117,7 @@
         title: 'Video Door Phone',
         description: 'Always know who is at your doorstep before you open the door. Our smart video door phones feature HD night-vision cameras, clear two-way audio, automatic visitor snapshots, and remote door unlocking straight from your indoor monitor or mobile app.',
         brands: [
-          { name: 'BAS-IP', logo: 'https://bas-ip.com/wp-content/uploads/2021/03/logo.svg' },
+          { name: 'BAS-IP', logo: 'data:image/png;base64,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' },
           { name: 'QUBO', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_xGtdoM3dN0aelIUmrslSKi_bWzHyYZzqdUTZfwje3A&s=10' },
           { name: 'Godrej', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPtkA3mN1aiTn64t_0Ps1nWiqv9djWMw98QFYRvUw8PQ&s=10' },
           { name: 'Hikvision', logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWEbIYhQtx33RXeVN0dmwgAhfXZ0uCGZtaE8wExu8v9w&s=10' },
