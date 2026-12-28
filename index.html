@@ -739,6 +739,108 @@
       </div>
 
       <div class="flex justify-end gap-3 pt-6 mt-6 border-t border-amber-500/15">
+        <button onclick="closeProjectsModal()" class="px-5 py-2.5 rounded-full bg-white/10 text-white text-sm font-medium hover:bg-white/20 transition-colors">Close</button>
+        <a href="#contact" onclick="closeProjectsModal()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 text-sm font-semibold hover:from-amber-300 hover:to-orange-400 transition-all">Start Your Project</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expert Insights Modal -->
+  <div id="insightsModal" class="hidden fixed inset-0 z-[145] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="closeInsightsModal()">
+    <div class="glass w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-10 shadow-2xl border border-amber-500/20" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-amber-500/15 pb-5 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-2">Leadership &amp; Vision</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Expert Insights</h2>
+          <p class="text-stone-400 text-sm mt-1">Perspectives from our leadership and industry partners.</p>
+        </div>
+        <button onclick="closeInsightsModal()" class="p-2 rounded-full bg-white/10 text-stone-300 hover:bg-amber-500/20 hover:text-white transition-colors" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Person 1 -->
+        <div class="rounded-2xl bg-stone-950/75 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-amber-400/45 transition-colors">
+          <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-stone-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+            <img loading="lazy" src="person1.jpeg" alt="Jayaprakash Chinnamuthu" class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-stone-400">
+              <i data-lucide="user" class="w-12 h-12"></i>
+            </div>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Jayaprakash Chinnamuthu</h3>
+            <p class="text-amber-400 text-sm font-semibold mt-1">Director - Residential &amp; Strategic Initiatives, India</p>
+            <p class="text-stone-400 text-xs sm:text-sm mt-0.5">Crestron Electronics</p>
+            <blockquote class="mt-4 pl-4 border-l-2 border-amber-400/60 text-stone-200 text-sm sm:text-base italic leading-relaxed text-left space-y-2">
+              <p>"When choosing the brain of a smart home, three pillars matter most:</p>
+              <p>1. Reliability — A home is built to last. Its core system should be rigorously tested to endure just as long.</p>
+              <p>2. Scalability — Your setup should grow with you. Adding new lights or devices shouldn't require ripping out the hardware.</p>
+              <p>3. Security — Often overlooked, network security is critical. Protecting your data and privacy starts at the core."</p>
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Person 2 -->
+        <div class="rounded-2xl bg-stone-950/75 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-amber-400/45 transition-colors">
+          <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-stone-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+            <img loading="lazy" src="person2.jpeg" alt="Pavan Jain" class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-stone-400">
+              <i data-lucide="user" class="w-12 h-12"></i>
+            </div>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Pavan Jain</h3>
+            <p class="text-amber-400 text-sm font-semibold mt-1">Founder &amp; Director</p>
+            <p class="text-stone-400 text-xs sm:text-sm mt-0.5">A Plus Automation</p>
+            <blockquote class="mt-4 pl-4 border-l-2 border-amber-400/60 text-stone-200 text-sm sm:text-base italic leading-relaxed text-left">
+              "Smart homes are no longer a luxury—they are a necessity for this generation. By automating daily routines like lighting, climate, security, and energy use, smart home technology removes everyday stress, saves valuable time, and helps households cut unnecessary power bills effortlessly."
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Person 3 -->
+        <div class="rounded-2xl bg-stone-950/75 border border-amber-400/30 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-amber-400/60 transition-colors">
+          <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-stone-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+            <img loading="lazy" src="person3.jpg" alt="Ravindra N V" class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-stone-400">
+              <i data-lucide="user" class="w-12 h-12"></i>
+            </div>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Ravindra N V</h3>
+            <p class="text-amber-400 text-sm font-semibold mt-1">Techno Commercial Lead</p>
+            <p class="text-stone-400 text-xs sm:text-sm mt-0.5">Cavitak Marketing Private Limited</p>
+            <blockquote class="mt-4 pl-4 border-l-2 border-amber-400/60 text-stone-200 text-sm sm:text-base italic leading-relaxed text-left">
+              "Home automation is not just about controlling lights and appliances through your mobile. It's about making your home understand your lifestyle, respond to your needs and take care of everyday tasks automatically."
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Person 4 -->
+        <div class="rounded-2xl bg-stone-950/75 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-amber-400/45 transition-colors">
+          <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl bg-stone-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+            <img loading="lazy" src="person4.jpg" alt="Syed Rafi" class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-stone-400">
+              <i data-lucide="user" class="w-12 h-12"></i>
+            </div>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Syed Rafi</h3>
+            <p class="text-amber-400 text-sm font-semibold mt-1">Head of Technical Operations</p>
+            <p class="text-stone-400 text-xs sm:text-sm mt-0.5">A Plus Automation</p>
+            <blockquote class="mt-4 pl-4 border-l-2 border-amber-400/60 text-stone-200 text-sm sm:text-base italic leading-relaxed text-left">
+              "15 years in Home Automation &amp; AV taught me one thing: anyone can sell smart gear, not everyone can make it effortless. Pick the right brand. Master the tech. Nail the execution. Because at the end of the day, the only flex that matters is a client who lives comfortably—backed by service that actually lasts."
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-6 mt-6 border-t border-amber-500/15">
         <button onclick="closeInsightsModal()" class="px-5 py-2.5 rounded-full bg-white/10 text-white text-sm font-medium hover:bg-white/20 transition-colors">Close</button>
         <a href="#contact" onclick="closeInsightsModal()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-stone-950 text-sm font-semibold hover:from-amber-300 hover:to-orange-400 transition-all">Consult an Expert</a>
       </div>
